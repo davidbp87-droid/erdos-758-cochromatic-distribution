@@ -1,0 +1,5 @@
+row sums = 2^(n choose 2) for all rows
+partition-DP second implementation agrees for n<=5
+direct 2-partition second implementation agrees for n=6
+negative controls PASS
+PASS
