@@ -1,0 +1,11 @@
+n=1 unlabelled types=1 expected=1
+n=2 unlabelled types=2 expected=2
+n=3 unlabelled types=4 expected=4
+n=4 unlabelled types=11 expected=11
+n=5 unlabelled types=34 expected=34
+n=6 unlabelled types=156 expected=156
+n=7 unlabelled types=1044 expected=1044
+n=8 unlabelled types=12346 expected=12346
+max cochromatic number over all 8-vertex graphs: 3
+labelled distribution z=1:2 z=2:11653154 z=3:256782300 z=4:0 total:268435456
+PASS no 8-vertex graph needs cochromatic number 4; labelled n=8 row reproduced

@@ -29,8 +29,15 @@ of C5.
 C enumeration of all labelled graphs (`code/count.c`, run under `nice -n 10`).
 z(G)=1 iff G empty or complete (n≥2). z(G)≤2 iff G is bipartite, the
 complement is bipartite, or G is a split graph (degree-sequence criterion);
-otherwise z(G)=3 for n≤8 using the known bound z(8)≤3 — this last step is a
-declared dependency on prior literature, not reproved here.
+otherwise z(G)=3 for n≤8. Update (2026-12-27, after the Erdős Problem a
+Day review ts3t9x): the earlier version took z(8)≤3 from prior
+literature as a declared dependency. That dependency is now dropped:
+`code/verify_z8.c` (log `logs/verify_z8.log`) generates all 12346
+unlabelled graphs on 8 vertices (counts 1,2,4,11,34,156,1044,12346
+for n=1..8 as controls), computes the exact cochromatic number of
+each type by set-partition DP over homogeneous subsets, and finds
+maximum 3 — no 8-vertex graph needs cochromatic number 4. Weighting
+by 8!/|Aut| also reproduces the labelled n=8 row above exactly.
 Independent verification (`code/verify.py`, stdlib Python): exact
 set-partition DP cochromatic number for all labelled graphs n≤5, direct
 2-partition search for n=6, row sums, negative controls (C5 and Petersen
@@ -44,4 +51,5 @@ number/topic: no record with this distribution located (the z(20) candidate
 above is neighbouring prior work). Negative searches are not a priority proof.
 
 Reproduce: `gcc -O2 -o count code/count.c && nice -n 10 ./count` (n=8 row
-takes minutes); `python3 code/verify.py`.
+takes minutes); `python3 code/verify.py`;
+`gcc -O2 -o /tmp/verify_z8 code/verify_z8.c && nice -n 10 /tmp/verify_z8`.
